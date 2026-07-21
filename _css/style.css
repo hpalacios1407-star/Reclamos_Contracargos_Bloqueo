@@ -1,0 +1,530 @@
+  :root {
+      --core-bg: #0B1E2D;
+      --panel: #0F2A3D;
+      --panel-alt: #123549;
+      --linea: #1E4A63;
+      --ambar: #F5A623;
+      --verde: #37C871;
+      --verde-tinta: #0C3D27;
+      --rojo: #E5484D;
+      --rojo-tinta: #3D1416;
+      --texto: #D6E4EE;
+      --texto-tenue: #7C99AC;
+      --cian: #3FC1C9;
+  }
+
+  * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+  }
+
+  body {
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      background: var(--core-bg);
+      color: var(--texto);
+      min-height: 100vh;
+      background-image: linear-gradient(rgba(30, 74, 99, .08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(30, 74, 99, .08) 1px, transparent 1px);
+      background-size: 28px 28px;
+  }
+
+  .core-top {
+      background: var(--panel);
+      border-bottom: 2px solid var(--linea);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px
+  }
+
+  .core-id {
+      display: flex;
+      align-items: center;
+      gap: 12px
+  }
+
+  .core-logo {
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--ambar);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--ambar)
+  }
+
+  .core-nombre {
+      font-family: 'IBM Plex Mono', monospace
+  }
+
+  .core-nombre b {
+      font-size: 1.05rem;
+      letter-spacing: .06em;
+      color: var(--texto)
+  }
+
+  .core-nombre span {
+      display: block;
+      font-size: .66rem;
+      color: var(--texto-tenue);
+      letter-spacing: .14em
+  }
+
+  .core-estado {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .68rem;
+      color: var(--texto-tenue);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: right
+  }
+
+  .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--texto-tenue)
+  }
+
+  .dot.online {
+      background: var(--verde);
+      box-shadow: 0 0 8px var(--verde);
+      animation: latido 2s infinite
+  }
+
+  @keyframes latido {
+
+      0%,
+      100% {
+          opacity: 1
+      }
+
+      50% {
+          opacity: .4
+      }
+  }
+
+  .sesion-info {
+      display: none
+  }
+
+  .sesion-info.visible {
+      display: inline
+  }
+
+  main {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 28px 20px 60px
+  }
+
+  .ruta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .72rem;
+      color: var(--texto-tenue);
+      letter-spacing: .06em;
+      margin-bottom: 18px
+  }
+
+  .ruta b {
+      color: var(--ambar)
+  }
+
+  .modulo {
+      background: var(--panel);
+      border: 1px solid var(--linea);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 20px
+  }
+
+  .modulo-cab {
+      background: var(--panel-alt);
+      border-bottom: 1px solid var(--linea);
+      padding: 11px 18px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      color: var(--cian);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-transform: uppercase
+  }
+
+  .modulo-cab::before {
+      content: "▍";
+      color: var(--ambar)
+  }
+
+  .modulo-cuerpo {
+      padding: 20px 18px
+  }
+
+  label {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .72rem;
+      color: var(--texto-tenue);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 7px
+  }
+
+  input[type=text],
+  input[type=password] {
+      width: 100%;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1rem;
+      letter-spacing: .06em;
+      background: var(--core-bg);
+      color: var(--texto);
+      border: 1px solid var(--linea);
+      border-radius: 6px;
+      padding: 12px 14px
+  }
+
+  input::placeholder {
+      color: #456;
+      letter-spacing: .04em
+  }
+
+  input:focus-visible {
+      outline: 2px solid var(--cian);
+      outline-offset: 1px;
+      border-color: var(--cian)
+  }
+
+  button {
+      font-family: 'IBM Plex Sans', sans-serif;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: .9rem;
+      transition: filter .15s, opacity .15s
+  }
+
+  button:disabled {
+      opacity: .4;
+      cursor: not-allowed
+  }
+
+  .btn-consultar {
+      background: var(--cian);
+      color: #042022;
+      padding: 12px 22px
+  }
+
+  .btn-consultar:hover:not(:disabled) {
+      filter: brightness(1.12)
+  }
+
+  .btn-bloquear {
+      background: var(--rojo);
+      color: #fff;
+      padding: 13px 26px;
+      width: 100%;
+      font-family: 'IBM Plex Mono', monospace;
+      letter-spacing: .06em;
+      font-size: .92rem
+  }
+
+  .btn-bloquear:hover:not(:disabled) {
+      filter: brightness(1.12)
+  }
+
+  #vistaLogin {
+      max-width: 420px;
+      margin: 6vh auto 0
+  }
+
+  .login-caja {
+      background: var(--panel);
+      border: 1px solid var(--linea);
+      border-radius: 10px;
+      overflow: hidden
+  }
+
+  .login-cab {
+      background: var(--panel-alt);
+      border-bottom: 1px solid var(--linea);
+      padding: 16px 20px;
+      text-align: center
+  }
+
+  .login-cab .lock {
+      font-size: 1.4rem;
+      color: var(--ambar)
+  }
+
+  .login-cab h1 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .92rem;
+      letter-spacing: .1em;
+      color: var(--texto);
+      margin-top: 6px;
+      font-weight: 600
+  }
+
+  .login-cab p {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .66rem;
+      color: var(--texto-tenue);
+      letter-spacing: .1em;
+      margin-top: 3px
+  }
+
+  .login-cuerpo {
+      padding: 22px 20px
+  }
+
+  .login-campo {
+      margin-bottom: 15px
+  }
+
+  .btn-login {
+      background: var(--ambar);
+      color: #2A1A02;
+      width: 100%;
+      padding: 13px;
+      font-family: 'IBM Plex Mono', monospace;
+      letter-spacing: .08em;
+      font-weight: 700;
+      margin-top: 4px
+  }
+
+  .btn-login:hover:not(:disabled) {
+      filter: brightness(1.08)
+  }
+
+  .login-msg {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .76rem;
+      text-align: center;
+      margin-top: 14px;
+      min-height: 18px
+  }
+
+  .login-msg.err {
+      color: var(--rojo)
+  }
+
+  .login-msg.ok {
+      color: var(--verde)
+  }
+
+  .login-pie {
+      border-top: 1px dashed var(--linea);
+      margin-top: 16px;
+      padding-top: 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .64rem;
+      color: var(--texto-tenue);
+      text-align: center;
+      line-height: 1.6
+  }
+
+  #vistaApp {
+      display: none
+  }
+
+  #vistaApp.visible {
+      display: block
+  }
+
+  #ficha {
+      display: none;
+      margin-top: 4px
+  }
+
+  #ficha.visible {
+      display: block
+  }
+
+  .busqueda {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+  }
+
+  #inputTarjeta {
+      flex: 1;
+      min-width: 230px
+  }
+
+  .ficha-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--linea);
+      border: 1px solid var(--linea);
+      border-radius: 6px;
+      overflow: hidden
+  }
+
+  .celda {
+      background: var(--panel);
+      padding: 12px 15px
+  }
+
+  .celda.full {
+      grid-column: 1 / -1
+  }
+
+  .celda dt {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .66rem;
+      color: var(--texto-tenue);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 4px
+  }
+
+  .celda dd {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .95rem;
+      color: var(--texto);
+      font-weight: 500
+  }
+
+  .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 5px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .05em
+  }
+
+  .chip::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%
+  }
+
+  .chip.activa {
+      background: var(--verde-tinta);
+      color: var(--verde)
+  }
+
+  .chip.activa::before {
+      background: var(--verde);
+      box-shadow: 0 0 7px var(--verde)
+  }
+
+  .chip.bloqueada {
+      background: var(--rojo-tinta);
+      color: var(--rojo)
+  }
+
+  .chip.bloqueada::before {
+      background: var(--rojo);
+      box-shadow: 0 0 7px var(--rojo)
+  }
+
+  .accion-bloqueo {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--linea)
+  }
+
+  .aviso-inline {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .78rem;
+      text-align: center;
+      padding: 11px;
+      border-radius: 6px
+  }
+
+  .aviso-inline.ya-bloqueada {
+      background: var(--rojo-tinta);
+      color: var(--rojo)
+  }
+
+  .consola {
+      background: #061520;
+      border: 1px solid var(--linea);
+      border-radius: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .78rem;
+      line-height: 1.7;
+      padding: 14px 16px;
+      min-height: 92px
+  }
+
+  .consola-titulo {
+      color: var(--texto-tenue);
+      font-size: .66rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 8px
+  }
+
+  .log-linea {
+      white-space: pre-wrap;
+      word-break: break-word
+  }
+
+  .log-linea .ts {
+      color: #456
+  }
+
+  .log-info {
+      color: var(--texto)
+  }
+
+  .log-ok {
+      color: var(--verde)
+  }
+
+  .log-warn {
+      color: var(--ambar)
+  }
+
+  .log-err {
+      color: var(--rojo)
+  }
+
+  .cursor::after {
+      content: "_";
+      animation: parpadeo 1s step-end infinite;
+      color: var(--ambar)
+  }
+
+  @keyframes parpadeo {
+      50% {
+          opacity: 0
+      }
+  }
+
+  footer {
+      text-align: center;
+      color: var(--texto-tenue);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .06em;
+      padding: 0 20px 30px
+  }
+
+  @media (max-width:560px) {
+      .ficha-grid {
+          grid-template-columns: 1fr
+      }
+
+      .core-estado span.hide-sm {
+          display: none
+      }
+  }

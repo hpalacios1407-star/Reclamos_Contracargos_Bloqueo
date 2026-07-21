@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SICOR — Sistema Core Banco AA</title>
+<link rel="stylesheet" href="_css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<header class="core-top">
+  <div class="core-id">
+    <div class="core-logo">AA</div>
+    <div class="core-nombre"><b>SICOR</b><span>SISTEMA CORE · BANCO AA</span></div>
+  </div>
+  <div class="core-estado">
+    <span class="dot" id="dotSesion" aria-hidden="true"></span>
+    <span id="estadoSesion">SIN SESIÓN</span>
+    <span class="sesion-info" id="sesionInfo"></span>
+  </div>
+</header>
+
+<!-- ══════════ VISTA LOGIN ══════════ -->
+<section id="vistaLogin">
+  <div class="login-caja">
+    <div class="login-cab">
+      <div class="lock">⬡</div>
+      <h1>ACCESO AL SISTEMA</h1>
+      <p>AUTENTICACIÓN REQUERIDA</p>
+    </div>
+    <div class="login-cuerpo">
+      <div class="login-campo">
+        <label for="inputUsuario">Usuario</label>
+        <input type="text" id="inputUsuario" autocomplete="off" placeholder="Nombre de usuario">
+      </div>
+      <div class="login-campo">
+        <label for="inputClave">Contraseña</label>
+        <input type="password" id="inputClave" autocomplete="off" placeholder="••••••••">
+      </div>
+      <button class="btn-login" id="btnLogin">▸ INICIAR SESIÓN</button>
+      <div class="login-msg" id="loginMsg"></div>
+      <div class="login-pie">
+        SICOR v1.0 · Entorno de simulación (POC)<br>Sistema Core simulado — Banco AA
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ VISTA APP ══════════ -->
+<main id="vistaApp">
+  <p class="ruta">SICOR &rsaquo; TARJETAS &rsaquo; <b>GESTIÓN DE BLOQUEOS</b></p>
+
+  <section class="modulo">
+    <div class="modulo-cab">Consulta de tarjeta</div>
+    <div class="modulo-cuerpo">
+      <label for="inputTarjeta">Número de tarjeta</label>
+      <div class="busqueda">
+        <input type="text" id="inputTarjeta" maxlength="19" placeholder="0000 0000 0000 0000"
+               inputmode="numeric" autocomplete="off">
+        <button class="btn-consultar" id="btnConsultar">Consultar</button>
+      </div>
+      <div id="ficha">
+        <dl class="ficha-grid" style="margin-top:18px">
+          <div class="celda full"><dt>Titular</dt><dd id="fTitular">—</dd></div>
+          <div class="celda"><dt>Tarjeta</dt><dd id="fTarjeta">—</dd></div>
+          <div class="celda"><dt>Producto</dt><dd id="fProducto">—</dd></div>
+          <div class="celda"><dt>Franquicia</dt><dd id="fFranquicia">—</dd></div>
+          <div class="celda"><dt>Estado actual</dt><dd><span class="chip" id="fEstado">—</span></dd></div>
+        </dl>
+        <div class="accion-bloqueo">
+          <button class="btn-bloquear" id="btnBloquear">■ BLOQUEAR TARJETA POR SOSPECHA</button>
+          <div class="aviso-inline ya-bloqueada" id="avisoYaBloqueada" style="display:none">
+            La tarjeta ya se encuentra bloqueada — no requiere acción.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="modulo">
+    <div class="modulo-cab">Consola del sistema</div>
+    <div class="modulo-cuerpo">
+      <div class="consola">
+        <div class="consola-titulo">// registro de operaciones</div>
+        <div id="logSalida">
+          <div class="log-linea log-info cursor"><span class="ts">[--:--:--]</span> Sesión iniciada. Ingrese un número de tarjeta para consultar.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>SICOR v1.0 — Sistema Core simulado de Banco AA · Entorno de simulación (POC) · Automation Anywhere</footer>
+</body>
+</html>
